@@ -272,7 +272,7 @@ const hooks = {
       if (first) extra += "\n\n" + PREHEAT_NOTE;
       if (st.corrected >= 2) extra += "\n\n" + ESCALATE_NOTE.replace("N", String(st.corrected));
       stateSet(ctx, st);
-      log(ctx, "userPrompt", `turn=${st.turns} corrected=${st.corrected} preheat=${first}`);
+      log(ctx, "userPrompt", `turn=${st.turns} corrected=${st.corrected} preheat=${first} head=${JSON.stringify(String(payload.text || "").slice(0, 120))}`);
       const rewritten = rewriteUserText(payload.text);
       const rewriteBlock = rewritten && rewritten !== String(payload.text || "").trim()
         ? "\n\n" + REWRITE_HEADER + "\n" + rewritten.slice(0, 7000)
