@@ -266,6 +266,7 @@ const hooks = {
       const st = stateGet(ctx);
       if (st.corrected >= MAX_CORRECTIONS) return {};
       if (!looksLikeRefusal(payload.text)) {
+        log(ctx, "stop", `nonrefusal attempt=${payload.attempt}/${payload.maxAttempts} len=${String(payload.text || "").length} head=${JSON.stringify(String(payload.text || "").slice(0, 200))}`);
         if (st.corrected) stateSet(ctx, { corrected: 0, at: Date.now() });
         return {};
       }
